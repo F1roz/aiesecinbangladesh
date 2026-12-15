@@ -371,6 +371,11 @@
   @keyframes marquee{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
   .partner-logo{ font-family: var(--font-display); font-weight:700; font-size:1.3rem; color: var(--ink-soft); opacity:.55; white-space:nowrap; transition: opacity var(--fast); }
   .partner-logo:hover{ opacity:1; color: var(--blue); }
+  .partner-logo--img{ display:inline-flex; align-items:center; gap:12px; opacity:1; }
+  .partner-logo--img > span{ opacity:.55; transition: opacity var(--fast); }
+  .partner-logo--img:hover > span{ opacity:1; }
+  .partner-logo--img img{ height:52px; width:auto; border-radius:4px; }
+  @media (max-width: 560px){ .partner-logo--img img{ height:42px; } }
   
   /* CTA banner */
   .cta-banner{ background: linear-gradient(120deg, var(--ink), #232E3A); border-radius: var(--radius-lg); padding: 60px; display:flex; justify-content:space-between; align-items:center; gap:30px; color:#fff; position:relative; overflow:hidden; }
