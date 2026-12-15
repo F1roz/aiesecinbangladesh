@@ -388,6 +388,9 @@
   .pt-logo{ height:72px; width:100%; display:flex; align-items:center; justify-content:center; }
   .pt-logo img{ max-height:64px; max-width:150px; object-fit:contain; filter: grayscale(1); opacity:.85; transition: filter var(--fast), opacity var(--fast); }
   .pt-card:hover .pt-logo img{ filter:none; opacity:1; }
+  .pt-link{ display:contents; color:inherit; text-decoration:none; }
+  .pt-card:has(.pt-link){ cursor:pointer; }
+  .pt-card:has(.pt-link:focus-visible){ outline:2px solid var(--blue); outline-offset:3px; }
   .pt-mono{ width:64px; height:64px; border-radius:16px; display:flex; align-items:center; justify-content:center; font: 700 1.25rem/1 var(--font-display); color: var(--bd-green); background: color-mix(in srgb, var(--bd-green) 10%, #fff); }
   .pt-name{ font-weight:700; font-size:.95rem; line-height:1.3; }
   .pt-type{ font-size:.78rem; color: var(--ink-soft); }
@@ -499,8 +502,7 @@
         { src: "assets/images/come/hero-old-dhaka.jpg",      caption: "Old Dhaka" },
         { src: "assets/images/come/hero-rickshaw.jpg",       caption: "Rickshaws of Dhaka" },
         { src: "assets/images/come/hero-bandarban.jpg",      caption: "Hills of Bandarban" },
-        { src: "assets/images/hero-slide-1.jpg",             caption: "AIESEC in Bangladesh members" },
-        { src: "assets/images/hero-slide-3.jpg",             caption: "Replace with a Bangladesh photo", sample: true }
+        { src: "assets/images/hero-slide-1.jpg",             caption: "AIESEC in Bangladesh members" }
       ];
       </script>
       <div class="container ctb-hero-inner">
@@ -632,12 +634,13 @@
            e.g. "assets/images/partners/brac.png". Transparent PNG or
            SVG logos look best. No logo yet? Leave "" and the
            partner's initials show instead.
+         - url: the partner's website (the card links to it). Optional.
          - Add or delete lines freely; the slider adjusts its speed.
          - With 1–3 partners they show as fixed cards; with more,
            they slide.
          ============================================================ */
       window.CTB_PARTNERS = [
-        { name: "HEED Bangladesh", type: "NGO · Serving 32 districts since 1974", logo: "assets/images/partners/heed.png" }
+        { name: "HEED Bangladesh", type: "NGO · Serving 32 districts since 1974", logo: "assets/images/partners/heed.png", url: "https://heed-bangladesh.com/" }
       ];
       </script>
     </section>
@@ -697,9 +700,9 @@
         </div>
         <!-- Replace the 3 photos below with your own, e.g. assets/images/come/room.jpg -->
         <div class="acc-gallery reveal">
-          <figure class="acc-ph acc-ph--a"><img src="assets/images/hero-slide-1.jpg" alt="Sample photo of accommodation" loading="lazy"><figcaption>Bedroom</figcaption><span class="ctb-sample">Sample photo</span></figure>
-          <figure class="acc-ph acc-ph--b"><img src="assets/images/hero-slide-3.jpg" alt="Sample photo of shared living space" loading="lazy"><figcaption>Living space</figcaption><span class="ctb-sample">Sample photo</span></figure>
-          <figure class="acc-ph acc-ph--c"><img src="assets/images/hero-slide-2.jpg" alt="Sample photo of the neighbourhood" loading="lazy"><figcaption>Neighbourhood</figcaption><span class="ctb-sample">Sample photo</span></figure>
+          <figure class="acc-ph acc-ph--a"><img src="assets/images/hero-slide-1.jpg" alt="AIESEC in Bangladesh members together at an event" loading="lazy"><figcaption>Your AIESEC team</figcaption></figure>
+          <figure class="acc-ph acc-ph--b"><img src="assets/images/hero-slide-3.jpg" alt="Young travellers taking a selfie together" loading="lazy"><figcaption>New friends</figcaption></figure>
+          <figure class="acc-ph acc-ph--c"><img src="assets/images/hero-slide-2.jpg" alt="Lalbagh Fort in Old Dhaka" loading="lazy"><figcaption>Lalbagh Fort, Dhaka</figcaption></figure>
         </div>
       </div>
     </section>
@@ -1140,6 +1143,12 @@
       function card(p, copy){
         var li = el("li", "pt-card");
         if(copy) li.setAttribute("aria-hidden", "true");
+        if(p.url){
+          var a = el("a", "pt-link"); a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+          a.title = p.name + " website (opens in a new tab)";
+          if(copy) a.tabIndex = -1;
+          li.appendChild(a); li = a;
+        }
         var box = el("div", "pt-logo");
         var mono = el("span", "pt-mono", initials(p.name));
         if(p.logo){
@@ -1150,7 +1159,7 @@
         li.appendChild(box);
         li.appendChild(el("span", "pt-name", p.name));
         if(p.type) li.appendChild(el("span", "pt-type", p.type));
-        return li;
+        return li.tagName === "A" ? li.parentNode : li;
       }
       // 1–3 partners: show them as fixed cards (a slider would just repeat the same logo)
       if(partners.length <= 3){

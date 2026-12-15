@@ -340,3 +340,14 @@
     document.querySelectorAll("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
   
   })();
+
+/* Partner strips: repeat the logos once so the scrolling loop has no jump */
+document.querySelectorAll(".marquee-track").forEach(function(track){
+  if(track.dataset.looped) return; track.dataset.looped = "1";
+  Array.prototype.slice.call(track.children).forEach(function(node){
+    var copy = node.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    if(copy.tagName === "A") copy.setAttribute("tabindex", "-1");
+    track.appendChild(copy);
+  });
+});
