@@ -20,10 +20,12 @@ window.AIESEC_BD_CONFIG = {
         sent to EXPA for that LC — so you can go live before you have them. */
   LCS: [
     { name: "AIESEC in Dhaka North",        id: 2488 },
+    { name: "AIESEC in Dhaka South",        id: 2487 },
     { name: "AIESEC in Dhaka North East",   id: 6736 },
-    { name: "AIESEC in Dhaka Central", id: 6738 },
-    { name: "National Office", id: 3943 }
-//     { name: "AIESEC in Dhaka South",        id: 0 }
+    // No EXPA ID yet: sign-ups go to National Office in EXPA until you
+    // replace 3943 with Dhaka Northwestern's own ID.
+    { name: "AIESEC in Dhaka Northwestern", id: 3943 },
+    { name: "National Office",              id: 3943 }
   ],
 
   /* 3) Where people who choose "Not sure / no preference" are sent.

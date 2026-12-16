@@ -92,6 +92,11 @@
         opt.textContent = lc.name;
         sel.appendChild(opt);
       });
+      // Pre-select the LC when the page is opened as ...?lc=AIESEC%20in%20Dhaka%20North
+      try {
+        var want = new URLSearchParams(location.search).get("lc");
+        if(want && LCS.some(function(l){ return l.name === want; })) sel.value = want;
+      } catch(e){}
     });
   
     /* ---------- 2. Membership form: hidden EXPA LC ID ---------- */
