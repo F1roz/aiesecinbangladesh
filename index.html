@@ -124,7 +124,7 @@
       <div class="hero-slides">
 
         <div class="hero-slide" style="background-image:url('assets/images/hero-slide-2.jpg')"
-          data-stat="3" data-suffix="" data-label="LOCAL COMMITTEES" data-eyebrow="Since 1997"
+          data-stat="4" data-suffix="" data-label="LOCAL COMMITTEES" data-eyebrow="Since 1997"
           data-title="Built by students, run by students, since 1997."
           data-lede="Four independently-run Local Committees across Bangladesh power every exchange we deliver."></div>
           <div class="hero-slide" style="background-image:url('assets/images/hero-slide-1.jpg')"
@@ -191,6 +191,33 @@
       </div>
     </section>
 
+    <!-- ============ LC structure (data: js/lcs-data.js) ============ -->
+    <section class="lcs" aria-labelledby="lcs-title" data-lc-structure>
+      <div class="container">
+        <div class="lcs-head">
+          <span class="pill-eyebrow">National presence</span>
+          <h2 id="lcs-title">Structure of AIESEC in Bangladesh</h2>
+          <p>Hover over or click a Local Committee to see the universities it works with, then open it for the full details.</p>
+        </div>
+        <div class="lcs-panel">
+          <div class="lcs-top">
+            <div class="lcs-count"><span class="dot"></span><span><b>All LCs</b> (<span data-lc-count>4 Local Committees</span> across Bangladesh)</span></div>
+            <div class="lcs-chips" role="group" aria-label="Filter by Local Committee"></div>
+          </div>
+          <div class="lcs-body">
+            <div class="lcs-mapwrap">
+              <div class="lcs-legend"><span><i></i>Anchor campus</span><span><i class="small"></i>University</span><span><i class="area"></i>LC area (approximate)</span></div>
+            </div>
+            <div>
+              <div class="lcs-listhead" data-lc-listhead>All Local Committees</div>
+              <div class="lcs-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ What we do: programmes ============ -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -236,6 +263,41 @@
       </div>
     </section>
 
+    <!-- ============ Instagram ============ -->
+    <section class="ig" aria-labelledby="ig-title">
+      <div class="container">
+        <div class="ig-head">
+          <div>
+            <span class="eyebrow">@aiesecinbangladesh</span>
+            <h2 id="ig-title">From our community</h2>
+          </div>
+          <a class="ig-profile" href="https://www.instagram.com/aiesecinbangladesh/" target="_blank" rel="noopener">
+            <img src="assets/images/favicon-192.png" alt="" width="52" height="52">
+            <span><strong>aiesecinbangladesh</strong><small>AIESEC in Bangladesh</small></span>
+            <span class="ig-follow">Follow on Instagram</span>
+          </a>
+        </div>
+        <div class="ig-grid" data-ig-feed></div>
+      </div>
+      <script>
+      /* EDIT INSTAGRAM TILES HERE.
+         Each tile: image file, short caption, and the link of the Instagram post (leave url "" to link the profile).
+         To show the live feed instead, paste a widget embed (Behold, LightWidget, SnapWidget) into
+         window.AIESEC_IG_EMBED as an HTML string; the tiles are then hidden. */
+      window.AIESEC_IG_EMBED = "";
+      window.AIESEC_IG_POSTS = [
+        { img: "assets/images/team-2026.jpg", caption: "One team, four Local Committees.", url: "" },
+        { img: "assets/images/eps/waziha.jpg", caption: "Waziha's Global Volunteer story in Egypt.", url: "" },
+        { img: "assets/images/come/project-global-classroom.jpg", caption: "Global Classroom with HEED Bangladesh in Bhola.", url: "" },
+        { img: "assets/images/eps/ragib-manila.jpg", caption: "Ragib at ADB Youth for Asia, Manila.", url: "" },
+        { img: "assets/images/hero-slide-2.jpg", caption: "Welcome to Dhaka, exchange participants.", url: "" },
+        { img: "assets/images/eps/minhaz.jpg", caption: "Minhaz on exchange.", url: "" },
+        { img: "assets/images/story/2005-apxlds.jpg", caption: "Throwback: APXLDS 2005, hosted in Bangladesh.", url: "" },
+        { img: "assets/images/eps/anik.jpg", caption: "Anik's exchange experience.", url: "" }
+      ];
+      </script>
+    </section>
+
     <!-- ============ EP stories ============ -->
     <section class="journey" aria-labelledby="journey-title">
       <div class="container">
@@ -268,52 +330,6 @@
       </script>
     </section>
 
-    <!-- ============ LC structure (data: js/lcs-data.js) ============ -->
-    <section class="lcs" aria-labelledby="lcs-title" data-lc-structure>
-      <div class="container">
-        <div class="lcs-head">
-          <span class="pill-eyebrow">National presence</span>
-          <h2 id="lcs-title">Structure of AIESEC in Bangladesh</h2>
-          <p>Hover over or click a Local Committee to see the universities it works with, then open it for the full details.</p>
-        </div>
-        <div class="lcs-panel">
-          <div class="lcs-top">
-            <div class="lcs-count"><span class="dot"></span><span><b>All LCs</b> (<span data-lc-count>4 Local Committees</span> across Bangladesh)</span></div>
-            <div class="lcs-chips" role="group" aria-label="Filter by Local Committee"></div>
-          </div>
-          <div class="lcs-body">
-            <div class="lcs-mapwrap">
-              <div class="lcs-legend"><span><i></i>Anchor campus</span><span><i class="small"></i>University</span><span><i class="area"></i>LC area (approximate)</span></div>
-            </div>
-            <div>
-              <div class="lcs-listhead" data-lc-listhead>All Local Committees</div>
-              <div class="lcs-list"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Annual reports ============ -->
-    <section class="ar" aria-labelledby="ar-title">
-      <div class="container">
-        <div class="ar-copy">
-          <span class="ar-kicker">Our annual reports</span>
-          <h2 id="ar-title">Our journey,<br>our impact.</h2>
-          <p>Explore our annual reports to see the people we've reached, the milestones we've achieved, and how we're shaping a brighter future together.</p>
-        </div>
-        <div class="ar-list" data-reports></div>
-      </div>
-      <script>
-      /* EDIT ANNUAL REPORTS HERE. When a report is ready, add its link
-         (url: "https://..." or "assets/reports/annual-report-2026.pdf")
-         and a cover image (cover: "assets/images/..."). No url = "Coming soon". */
-      window.AIESEC_REPORTS = [
-        { year: "2026", url: "", cover: "assets/images/team-2026.jpg" }
-      ];
-      </script>
-    </section>
-
     <!-- ============ Partners ============ -->
     <section class="pg" aria-labelledby="pg-title">
       <div class="container">
@@ -340,36 +356,22 @@
       </script>
     </section>
 
-    <section class="ig" aria-labelledby="ig-title">
+    <!-- ============ Annual reports ============ -->
+    <section class="ar" aria-labelledby="ar-title">
       <div class="container">
-        <div class="ig-head">
-          <div>
-            <span class="eyebrow">@aiesecinbangladesh</span>
-            <h2 id="ig-title">From our community</h2>
-          </div>
-          <a class="ig-profile" href="https://www.instagram.com/aiesecinbangladesh/" target="_blank" rel="noopener">
-            <img src="assets/images/favicon-192.png" alt="" width="52" height="52">
-            <span><strong>aiesecinbangladesh</strong><small>AIESEC in Bangladesh</small></span>
-            <span class="ig-follow">Follow on Instagram</span>
-          </a>
+        <div class="ar-copy">
+          <span class="ar-kicker">Our annual reports</span>
+          <h2 id="ar-title">Our journey,<br>our impact.</h2>
+          <p>Explore our annual reports to see the people we've reached, the milestones we've achieved, and how we're shaping a brighter future together.</p>
         </div>
-        <div class="ig-grid" data-ig-feed></div>
+        <div class="ar-list" data-reports></div>
       </div>
       <script>
-      /* EDIT INSTAGRAM TILES HERE.
-         Each tile: image file, short caption, and the link of the Instagram post (leave url "" to link the profile).
-         To show the live feed instead, paste a widget embed (Behold, LightWidget, SnapWidget) into
-         window.AIESEC_IG_EMBED as an HTML string; the tiles are then hidden. */
-      window.AIESEC_IG_EMBED = "";
-      window.AIESEC_IG_POSTS = [
-        { img: "assets/images/team-2026.jpg", caption: "One team, four Local Committees.", url: "" },
-        { img: "assets/images/eps/waziha.jpg", caption: "Waziha's Global Volunteer story in Egypt.", url: "" },
-        { img: "assets/images/come/project-global-classroom.jpg", caption: "Global Classroom with HEED Bangladesh in Bhola.", url: "" },
-        { img: "assets/images/eps/ragib-manila.jpg", caption: "Ragib at ADB Youth for Asia, Manila.", url: "" },
-        { img: "assets/images/hero-slide-2.jpg", caption: "Welcome to Dhaka, exchange participants.", url: "" },
-        { img: "assets/images/eps/minhaz.jpg", caption: "Minhaz on exchange.", url: "" },
-        { img: "assets/images/story/2005-apxlds.jpg", caption: "Throwback: APXLDS 2005, hosted in Bangladesh.", url: "" },
-        { img: "assets/images/eps/anik.jpg", caption: "Anik's exchange experience.", url: "" }
+      /* EDIT ANNUAL REPORTS HERE. When a report is ready, add its link
+         (url: "https://..." or "assets/reports/annual-report-2026.pdf")
+         and a cover image (cover: "assets/images/..."). No url = "Coming soon". */
+      window.AIESEC_REPORTS = [
+        { year: "2026", url: "", cover: "assets/images/team-2026.jpg" }
       ];
       </script>
     </section>
