@@ -533,6 +533,8 @@
   @keyframes loaderspin{ to{ transform: rotate(360deg); } }
   .loader-text{ color:#fff; font-family: var(--font-display); font-size:.8rem; letter-spacing:.08em; opacity:.85; }
   
+  .no-loader #page-loader{ display:none !important; }
+
   /* Reveal-on-scroll (single orchestrated pattern) */
   .reveal{ opacity:0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
   .reveal.is-visible{ opacity:1; transform:none; }

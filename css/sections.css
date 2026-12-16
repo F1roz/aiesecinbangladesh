@@ -92,7 +92,22 @@ a.ar-btn:hover{ background:var(--blue); color:#fff; transform:translateY(-2px); 
 .lcs-chip[aria-pressed="true"]{ background:var(--blue); color:#fff; box-shadow:0 0 0 3px var(--blue-100); }
 .lcs-body{ display:grid; grid-template-columns: 1.05fr 1fr; gap:36px; margin-top:26px; }
 .lcs-mapwrap{ position:relative; display:flex; flex-direction:column; }
-.lcs-map{ width:100%; max-height:620px; height:auto; }
+.lcs-maps{ display:grid; grid-template-columns: 1.15fr 1fr; gap:14px; align-items:center; }
+.lcs-bdbox, .lcs-zoom{ position:relative; display:flex; flex-direction:column; align-items:center; }
+.lcs-zoom{ background:#F8FAFD; border:1.5px solid #CFE0F6; border-radius:22px; padding:10px 6px 8px; }
+.lcs-cap{ margin-top:6px; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8A97A8; }
+.lcs-zoom .lcs-cap{ color:var(--blue); }
+.lcs-bd{ width:100%; height:auto; max-height:560px; }
+.lcs-bd .div{ fill:#E9EEF5; stroke:#fff; stroke-width:1.5; }
+.lcs-bd .div.is-home{ fill:#CFE3FB; }
+.lcs-bd .divname{ font:600 19px var(--font-body); fill:#8A97A8; }
+.lcs-bd .divname.is-home{ fill:var(--blue-600); font-weight:700; }
+.lcs-bd .lens{ fill:rgba(3,126,243,.12); stroke:var(--blue); stroke-width:2.5; }
+.lcs-bd .lens-pulse{ fill:none; stroke:var(--blue); stroke-width:2; transform-origin:center; transform-box:fill-box; animation: lensPulse 2.4s ease-out infinite; }
+@keyframes lensPulse{ from{ opacity:.7; transform:scale(1); } to{ opacity:0; transform:scale(2.2); } }
+@media (prefers-reduced-motion: reduce){ .lcs-bd .lens-pulse{ animation:none; opacity:0; } }
+.lcs-map{ width:100%; max-height:560px; height:auto; }
+@media (max-width: 560px){ .lcs-maps{ grid-template-columns: 1fr; gap:14px; } .lcs-bdbox{ width:72%; margin:0 auto; } .lcs-bd .divname{ font-size:22px; } .lcs-map{ max-height:520px; } }
 .lcs-map .outline{ fill:#F1F5FB; stroke:#DCE5F1; stroke-width:2; }
 .lcs-map .river{ fill:none; stroke:#C9DFF7; stroke-width:5; stroke-linecap:round; }
 .lcs-map .place{ font:600 10px var(--font-body); fill:#A3AEBD; letter-spacing:.04em; text-transform:uppercase; }
@@ -229,8 +244,8 @@ dialog.lcm a, dialog.lcm button{ cursor:pointer; }
 .sb-count{ font-family: ui-monospace, Menlo, monospace; font-weight:700; color:#55627A; }
 @media (max-width: 820px){
   .sb{ padding:72px 0; }
-  .sb-tabs{ justify-content:flex-start; padding:0 8px; }
-  .sb-tab{ padding:10px 14px 8px; font-size:.85rem; }
+  .sb-tabs{ justify-content:flex-start; padding:8px 8px 0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .sb-tabs::-webkit-scrollbar{ display:none; }
+  .sb-tab{ padding:10px 13px 8px; font-size:.85rem; flex:0 0 auto; }
   .sb-book{ grid-template-columns:1fr; min-height:0; border-width:0 0 0 8px; }
   .sb-book::before{ display:none; }
   .sb-page{ padding:30px 24px 44px; }
@@ -337,3 +352,26 @@ dialog.lcm a, dialog.lcm button{ cursor:pointer; }
 .ft-bottom p:last-child{ font-weight:700; color:var(--blue); }
 .lcs-list--grid{ grid-template-columns:repeat(2,1fr); max-height:none; overflow:visible; }
 @media (max-width: 760px){ .lcs-list--grid{ grid-template-columns:1fr; } }
+
+/* ---------- Instagram: From our community ---------- */
+.ig{ padding:90px 0 100px; background:#F6F8FB; }
+.ig-head{ display:flex; flex-wrap:wrap; gap:22px; justify-content:space-between; align-items:flex-end; margin-bottom:34px; }
+.ig-head h2{ font-family:var(--font-display); font-size:var(--step-4); letter-spacing:-.02em; line-height:1.08; margin-top:10px; }
+.ig-profile{ display:flex; align-items:center; gap:14px; padding:10px 12px 10px 10px; background:#fff; border:1px solid #E3E9F1; border-radius:16px; text-decoration:none; color:inherit; box-shadow:0 6px 20px rgba(20,40,80,.06); transition:transform .2s, box-shadow .2s; }
+.ig-profile:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(20,40,80,.1); }
+.ig-profile img{ width:52px; height:52px; border-radius:50%; padding:2px; background:conic-gradient(#F58529,#DD2A7B,#8134AF,#515BD4,#F58529); }
+.ig-profile strong{ display:block; font-size:15px; }
+.ig-profile small{ display:block; font-size:12.5px; color:#6B778A; }
+.ig-follow{ margin-left:6px; padding:9px 14px; border-radius:10px; font-weight:700; font-size:13.5px; color:#fff; background:linear-gradient(90deg,#F58529,#DD2A7B 55%,#8134AF); white-space:nowrap; }
+.ig-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.ig-tile{ position:relative; display:block; aspect-ratio:1/1; overflow:hidden; border-radius:14px; background:#DCE4EE; }
+.ig-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+.ig-tile::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,rgba(8,18,40,.75)); opacity:0; transition:opacity .3s; }
+.ig-tile p{ position:absolute; left:14px; right:14px; bottom:12px; z-index:1; margin:0; color:#fff; font-size:13.5px; line-height:1.35; opacity:0; transform:translateY(6px); transition:.3s; }
+.ig-tile .ig-glyph{ position:absolute; top:10px; right:10px; z-index:1; width:22px; height:22px; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+.ig-tile:hover img, .ig-tile:focus-visible img{ transform:scale(1.05); }
+.ig-tile:hover::after, .ig-tile:focus-visible::after{ opacity:1; }
+.ig-tile:hover p, .ig-tile:focus-visible p{ opacity:1; transform:none; }
+.ig-embed{ min-height:200px; }
+@media (max-width: 860px){ .ig-grid{ grid-template-columns:repeat(3,1fr); } .ig-tile:nth-child(n+7){ display:none; } }
+@media (max-width: 560px){ .ig{ padding:64px 0 70px; } .ig-grid{ grid-template-columns:repeat(2,1fr); gap:8px; } .ig-tile:nth-child(n+7){ display:block; } .ig-tile p{ opacity:1; transform:none; font-size:12px; } .ig-tile::after{ opacity:1; } .ig-profile{ width:100%; flex-wrap:wrap; } .ig-follow{ margin-left:0; width:100%; text-align:center; } }

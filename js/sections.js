@@ -144,6 +144,21 @@
     function s(tag, attrs){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
     var chips = root.querySelector(".lcs-chips"), list = root.querySelector(".lcs-list"), wrap = root.querySelector(".lcs-mapwrap");
     root.querySelector("[data-lc-count]").textContent = LCS.length + " Local Committees";
+    // Bangladesh overview (divisions) with a lens on Dhaka
+    var maps = el("div", "lcs-maps");
+    if(MAP.bd){
+      var B = MAP.bd, bdBox = el("div", "lcs-bdbox");
+      var bd = s("svg", { "class":"lcs-bd", viewBox:"-4 -4 " + (B.w + 8) + " " + (B.h + 8), role:"img", "aria-label":"Map of Bangladesh. All four Local Committees are in Dhaka." });
+      B.divisions.forEach(function(dv){ bd.appendChild(s("path", { "class":"div" + (dv.name === "Dhaka" ? " is-home" : ""), d:dv.d })); });
+      B.divisions.forEach(function(dv){ var t = s("text", { "class":"divname" + (dv.name === "Dhaka" ? " is-home" : ""), x:dv.lx, y:dv.ly, "text-anchor":"middle" }); t.textContent = dv.name; bd.appendChild(t); });
+      var L = B.lens;
+      bd.appendChild(s("circle", { "class":"lens-pulse", cx:L.x, cy:L.y, r:L.r }));
+      bd.appendChild(s("circle", { "class":"lens", cx:L.x, cy:L.y, r:L.r }));
+      LCS.forEach(function(lc, k){ var ang = -Math.PI / 2 + k * Math.PI / 2; bd.appendChild(s("circle", { cx:L.x + Math.cos(ang) * 8, cy:L.y + Math.sin(ang) * 8, r:4, fill:lc.color, stroke:"#fff", "stroke-width":1.5 })); });
+      bdBox.appendChild(bd); bdBox.appendChild(el("span", "lcs-cap", "Bangladesh"));
+      maps.appendChild(bdBox);
+    }
+    var zoom = el("div", "lcs-zoom");
     var map = s("svg", { "class":"lcs-map", viewBox:"-10 -10 " + (MAP.w + 20) + " " + (MAP.h + 20), role:"img", "aria-label":"Map of Dhaka showing where each Local Committee's universities are (approximate)" });
     map.appendChild(s("path", { "class":"outline", d:MAP.outline }));
     MAP.rivers.forEach(function(d){ map.appendChild(s("path", { "class":"river", d:d })); });
@@ -172,7 +187,8 @@
       }); });
       map.appendChild(g);
     });
-    wrap.insertBefore(map, wrap.firstChild);
+    zoom.appendChild(map); zoom.appendChild(el("span", "lcs-cap", "Dhaka, zoomed in"));
+    maps.appendChild(zoom); wrap.insertBefore(maps, wrap.firstChild);
     var items = {};
     LCS.forEach(function(lc){ var it = lcItem(lc); items[lc.id] = it; list.appendChild(it);
       it.addEventListener("mouseenter", function(){ focus(lc.id); }); it.addEventListener("mouseleave", function(){ focus(pinned); });
@@ -243,7 +259,7 @@
       right.appendChild(el("span", "sb-chapter", "CHAPTER " + ("0" + (i + 1)).slice(-2)));
       right.appendChild(el("span", "sb-num", String(i * 2 + 2)));
       book.classList.remove("sb-flip"); void book.offsetWidth; book.classList.add("sb-flip");
-      Array.prototype.forEach.call(tabs.children, function(t, n){ t.setAttribute("aria-selected", n === i ? "true" : "false"); });
+      Array.prototype.forEach.call(tabs.children, function(t, n){ t.setAttribute("aria-selected", n === i ? "true" : "false"); }); var at=tabs.children[i]; if(at && tabs.scrollWidth>tabs.clientWidth){ tabs.scrollTo({ left: at.offsetLeft - (tabs.clientWidth-at.offsetWidth)/2, behavior:"smooth" }); }
       prev.disabled = i === 0; next.disabled = i === S.length - 1; cnt.textContent = (i + 1) + " of " + S.length;
     }
     prev.onclick = function(){ go(i - 1); }; next.onclick = function(){ go(i + 1); };
@@ -324,5 +340,21 @@
       var b = el("a", "btn", x.cta + " →"); b.href = x.url; info.appendChild(b);
     }
     go(0);
+  });
+})();
+
+/* ---------- Instagram "From our community" ---------- */
+(function(){
+  var host=document.querySelector('[data-ig-feed]'); if(!host) return;
+  var profile='https://www.instagram.com/aiesecinbangladesh/';
+  if(window.AIESEC_IG_EMBED){ host.className='ig-embed'; host.innerHTML=window.AIESEC_IG_EMBED; return; }
+  var glyph='<svg class="ig-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  (window.AIESEC_IG_POSTS||[]).forEach(function(p){
+    var a=document.createElement('a'); a.className='ig-tile'; a.href=p.url||profile; a.target='_blank'; a.rel='noopener';
+    a.setAttribute('aria-label',(p.caption||'Instagram post')+' (opens Instagram)');
+    var img=document.createElement('img'); img.src=p.img; img.alt=''; img.loading='lazy'; a.appendChild(img);
+    a.insertAdjacentHTML('beforeend',glyph);
+    var c=document.createElement('p'); c.textContent=p.caption||''; a.appendChild(c);
+    host.appendChild(a);
   });
 })();

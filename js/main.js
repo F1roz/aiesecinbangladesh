@@ -13,33 +13,21 @@
       loader.classList.add("is-hidden");
       window.setTimeout(function(){ loader.remove(); }, 600);
     }
-    window.addEventListener("load", function(){
-      window.setTimeout(hideLoader, reduceMotion ? 0 : 350);
-    });
-    // Fallback in case load event is delayed
-    window.setTimeout(hideLoader, 2200);
-  
-    // Page-transition on internal link clicks
-    document.addEventListener("click", function(e){
-      var a = e.target.closest("a");
-      if(!a) return;
-      var href = a.getAttribute("href");
-      if(!href || href.charAt(0)==="#" || a.target === "_blank" || a.hasAttribute("download")) return;
-      if(/^https?:\/\//.test(href) || href.indexOf("mailto:")===0 || href.indexOf("tel:")===0 || href.indexOf("javascript:")===0) return;
-      if(!/\.html($|[?#])/.test(href) && href !== "/") return;
-      e.preventDefault();
-      var loader = document.getElementById("page-loader");
-      if(loader){
-        loader.classList.remove("is-hidden");
-        loader.style.display = "flex";
-        window.setTimeout(function(){ window.location.href = href; }, 420);
-      } else {
-        window.location.href = href;
-      }
-    });
-  
+    // The loader shows on the first page of a visit only; later pages open straight away
+    var seenBefore = document.documentElement.classList.contains("no-loader");
+    try { sessionStorage.setItem("aiesecSeen", "1"); } catch(e){}
+    if(seenBefore){ hideLoader(); }
+    else {
+      window.addEventListener("load", function(){
+        window.setTimeout(hideLoader, reduceMotion ? 0 : 350);
+      });
+      // Fallback in case load event is delayed
+      window.setTimeout(hideLoader, 2200);
+    }
+
     /* ---------- Custom cursor ---------- */
     (function initCursor(){
+      return; // custom cursor switched off: the site uses the normal system cursor
       if(window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
       document.body.classList.add("has-custom-cursor");
       var dot = document.createElement("div");
