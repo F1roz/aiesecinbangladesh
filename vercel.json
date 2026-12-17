@@ -1,4 +1,16 @@
 {
-    "cleanUrls": true,
-    "trailingSlash": false
-  }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/come-to-bangladesh",
+      "destination": "/discover-bangladesh",
+      "permanent": true
+    },
+    {
+      "source": "/come-to-bangladesh.html",
+      "destination": "/discover-bangladesh",
+      "permanent": true
+    }
+  ]
+}

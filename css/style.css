@@ -159,7 +159,9 @@
   .site-header.theme-dark{ }
   
   .brand{ display:flex; align-items:center; gap:10px; }
-  .brand img{ height:36px; width:auto; }
+  .brand img{ height:36px; width:auto; max-width:none; flex-shrink:0; }
+  .brand{ flex-shrink:0; }
+  @media (max-width: 480px){ .brand img{ height:30px; } .header-cta .btn{ display:none; } }
   .brand .brand-mark-light{ display:block; }
   .brand .brand-mark-dark{ display:none; }
   .site-header.is-scrolled .brand-mark-light{ display:none; }

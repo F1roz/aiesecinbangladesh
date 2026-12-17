@@ -339,3 +339,12 @@ document.querySelectorAll(".marquee-track").forEach(function(track){
     track.appendChild(copy);
   });
 });
+
+/* Footer link groups: open on wide screens, collapsible on phones */
+(function(){
+  var groups=document.querySelectorAll('.ft-group'); if(!groups.length||!window.matchMedia) return;
+  var mq=window.matchMedia('(max-width: 640px)');
+  function sync(){ groups.forEach(function(d){ d.open=!mq.matches; }); }
+  groups.forEach(function(d){ d.querySelector('summary').addEventListener('click',function(e){ if(!mq.matches) e.preventDefault(); }); });
+  sync(); if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
+})();
